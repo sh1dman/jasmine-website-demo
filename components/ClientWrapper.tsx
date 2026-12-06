@@ -3,6 +3,7 @@
 import React, { ReactNode } from "react";
 import dynamic from "next/dynamic";
 import { ThemeProvider } from "next-themes";
+import { LanguageProvider } from "@/i18n/LanguageContext";
 
 const PreviewNavbar = dynamic(() => import("@/components/preview/PreviewNavbar"), {
   ssr: true,
@@ -20,12 +21,14 @@ export default function ClientWrapper({ children }: ClientWrapperProps) {
 
   return (
     <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-      <div className="relative w-full min-h-screen text-foreground bg-background">
-        <div className="relative z-10">
-          {!isAdmin && <PreviewNavbar />}
-          {children}
+      <LanguageProvider>
+        <div className="relative w-full min-h-screen text-foreground bg-background">
+          <div className="relative z-10">
+            {!isAdmin && <PreviewNavbar />}
+            {children}
+          </div>
         </div>
-      </div>
+      </LanguageProvider>
     </ThemeProvider>
   );
 }

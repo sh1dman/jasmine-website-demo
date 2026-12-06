@@ -20,7 +20,7 @@ export default function ThemeToggle() {
   return (
     <button
       onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-      className="p-2 rounded-full border border-foreground/10 bg-surface text-foreground hover:bg-foreground/5 transition-all outline-none"
+      className="p-2 rounded-full border border-black/10 dark:border-white/15 ring-1 ring-inset ring-white/60 dark:ring-white/10 bg-white/35 dark:bg-black/35 hover:bg-white/50 dark:hover:bg-black/50 backdrop-blur-xl backdrop-saturate-150 shadow-[0_8px_24px_rgba(0,0,0,0.09),inset_0_1px_1px_rgba(255,255,255,0.75)] dark:shadow-[0_8px_24px_rgba(0,0,0,0.4),inset_0_1px_0_rgba(255,255,255,0.14)] text-foreground transition-all outline-none cursor-pointer"
       aria-label="Toggle Theme"
       title="Toggle Theme"
     >

@@ -1,0 +1,762 @@
+{
+  "langName": "English",
+  "langShort": "En",
+  "nav": {
+    "home": "Home",
+    "services": "Services",
+    "about": "About",
+    "careers": "Careers",
+    "subBrands": "Our Brands",
+    "language": "Language"
+  },
+  "hero": {
+    "titleLine1": "YOUR VISION",
+    "titleLine2": "OUR MISSION",
+    "taglineBefore": "Whether you are a ",
+    "taglineBold": "global leader",
+    "taglineAfter": " or a rising brand, we treat your reputation with the same integrity and passion as if it were our own.",
+    "cta": "GET IN TOUCH",
+    "prevSlide": "Previous slide",
+    "nextSlide": "Next slide"
+  },
+  "about": {
+    "eyebrow": "WE ARE",
+    "heading": "JASMINE.KRD",
+    "text": "Jasmine is a creative automotive agency specializing in cinematic visuals, refined branding, and luxury storytelling. We help automotive brands elevate their presence through high-end production, strategic creativity, and emotionally driven content crafted for the modern digital landscape.",
+    "stats": [
+      {
+        "title": "AUTOMOTIVE",
+        "subtitle": "CAR SPECIALISTS"
+      },
+      {
+        "title": "CINEMATIC",
+        "subtitle": "VISUAL PRODUCTION"
+      },
+      {
+        "title": "STRATEGIC",
+        "subtitle": "DATA-DRIVEN RESULTS"
+      }
+    ]
+  },
+  "coreServices": {
+    "title": "OUR CORE SERVICES",
+    "prev": "Previous",
+    "next": "Next",
+    "services": [
+      {
+        "category": "PRODUCTION",
+        "title": "AUTOMOTIVE VISUAL\nPRODUCTION",
+        "description": "We capture vehicles through cinematic videography and high-end photography, showcasing design, motion, and performance with precision and luxury detail."
+      },
+      {
+        "category": "DIGITAL",
+        "title": "SOCIAL MEDIA MANAGEMENT\n& ADVERTISING",
+        "description": "We manage digital presence through consistent content creation, professional copywriting, and targeted advertising campaigns that attract real automotive clients."
+      },
+      {
+        "category": "BRANDING",
+        "title": "STRATEGIC BRANDING\n& GRAPHIC DESIGN",
+        "description": "We build strong brand identities and create refined visual materials, including brochures, catalogues, posters, and premium automotive assets."
+      },
+      {
+        "category": "EVENTS",
+        "title": "EVENT MANAGEMENT\n& SPECIAL EVENTS",
+        "description": "We transform automotive launches and experiences into premium events, handling showroom openings, VIP test drives, and full creative coverage."
+      },
+      {
+        "category": "TECHNOLOGY",
+        "title": "PROFESSIONAL TECHNOLOGY\nSOLUTIONS",
+        "description": "We provide digital and technical solutions that support modern automotive businesses and enhance workflow, presentation, and customer experience."
+      },
+      {
+        "category": "INCUBATOR",
+        "title": "CREATIVE\nINCUBATOR",
+        "description": "We develop and mentor emerging creative talent through hands-on training in multimedia production, helping elevate industry standards in the region."
+      }
+    ]
+  },
+  "portfolio": {
+    "title": "Our Proud Creations",
+    "ourWorks": "OUR WORKS",
+    "prev": "Previous",
+    "next": "Next",
+    "closeGallery": "Close fullscreen gallery",
+    "prevImage": "Previous image",
+    "nextImage": "Next image"
+  },
+  "faq": {
+    "title": "Frequently Asked Questions (FAQ)",
+    "questions": [
+      {
+        "question": "What makes Jasmine different from other marketing agencies?",
+        "answer": "Unlike general marketing agencies, Jasmine is built specifically for the high-end automotive sector. We combine cinematic visual storytelling with a structured, business-driven approach. Our focus is not just aesthetics, but creating digital systems that drive real sales and move inventory."
+      },
+      {
+        "question": "Can you handle marketing for events outside of the monthly packages?",
+        "answer": "Yes. We offer flexible event coverage that can be added to any existing plan. Whether it’s a product launch, auto show, or grand opening, we deliver premium cinematic content tailored specifically to each event."
+      },
+      {
+        "question": "Does Jasmine have specific packages, or do you work per project?",
+        "answer": "We offer both structured monthly partnerships and per-project solutions. Our packages are designed to scale with your business, from emerging dealerships to enterprise-level automotive brands."
+      },
+      {
+        "question": "Where can Jasmine work?",
+        "answer": "Jasmine operates globally, with a strong focus on the Kurdistan Region of Iraq and the wider Middle East. We are also able to travel for productions and manage remote campaigns worldwide."
+      },
+      {
+        "question": "Why does Jasmine work only for automobile-related brands?",
+        "answer": "Specialization is our strength. By focusing exclusively on the automotive industry, we develop deeper expertise, more efficient workflows, and stronger market understanding than general agencies. This allows us to deliver more precise and measurable results."
+      }
+    ]
+  },
+  "contact": {
+    "title": "ASK A QUESTION",
+    "name": "NAME",
+    "namePlaceholder": "Your name ...",
+    "organization": "ORGANIZATION",
+    "organizationPlaceholder": "Your Company ...",
+    "position": "POSITION",
+    "positionPlaceholder": "Your Current Position...",
+    "email": "E-MAIL",
+    "emailPlaceholder": "name@company.com",
+    "subject": "SUBJECT",
+    "subjectPlaceholder": "Subject of your message...",
+    "phone": "PHONE",
+    "phonePlaceholder": "+123 123 456 789",
+    "message": "MESSAGE",
+    "messagePlaceholder": "Tell us what you want to tell us...",
+    "send": "SEND MESSAGE",
+    "sending": "SENDING...",
+    "sent": "SENT ✓",
+    "success": "Thank you! We'll get back to you soon.",
+    "error": "Something went wrong. Please try again."
+  },
+  "footer": {
+    "findUs": "FIND US ON SOCIAL MEDIAS",
+    "agencyName": "Jasmine Digital Solutions Agency",
+    "address": "Iraq, KRI, Sulaimani 46001",
+    "careers": "CAREERS",
+    "policies": "PRIVACY & POLICIES",
+    "terms": "TERMS",
+    "contract": "CONTRACT",
+    "copyrightLine1": "© 2026 Jasmine Digital Solutions Agency. All",
+    "copyrightLine2": "rights reserved."
+  },
+  "career": {
+    "eyebrow": "Join Jasmine Team",
+    "title": "Careers at jasmine",
+    "openPositions": "OPEN POSITIONS",
+    "opportunitySingular": "opportunity available",
+    "opportunityPlural": "opportunities available",
+    "noOpeningsShort": "No listed openings right now",
+    "noOpeningsTitle": "We are not hiring for a specific role at the moment",
+    "noOpeningsBody": "We still want to hear from talented people. Send us an open application and we will reach out the moment something that fits your profile opens up.",
+    "sendOpenApplication": "SEND AN OPEN APPLICATION",
+    "closed": "CLOSED",
+    "apply": "APPLY",
+    "applyBefore": "APPLY BEFORE",
+    "applyForThisRole": "APPLY FOR THIS ROLE",
+    "showDetails": "Show details",
+    "hideDetails": "Hide details",
+    "generalApplication": "General Application",
+    "jobTypes": {
+      "Full-time": "Full-time",
+      "Part-time": "Part-time",
+      "Internship": "Internship",
+      "Contract": "Contract",
+      "Freelance": "Freelance"
+    },
+    "workModes": {
+      "On-site": "On-site",
+      "Hybrid": "Hybrid",
+      "Remote": "Remote"
+    },
+    "locations": {
+      "Sulaimani, Iraq": "Sulaimani, Iraq"
+    },
+    "jobs": {},
+    "form": {
+      "heading": "APPLY FOR A POSITION",
+      "subtitle": "Fill in your details below. Fields marked as optional can be left empty.",
+      "optional": "(optional)",
+      "positionLabel": "POSITION YOU ARE APPLYING FOR",
+      "sectionDetails": "YOUR DETAILS",
+      "fullName": "FULL NAME",
+      "fullNamePlaceholder": "Your full name ...",
+      "email": "E-MAIL",
+      "emailPlaceholder": "name@email.com",
+      "phone": "CONTACT NUMBER",
+      "phonePlaceholder": "+964 7XX XXX XXX",
+      "location": "LOCATION",
+      "locationPlaceholder": "City, Country",
+      "sectionDocuments": "DOCUMENTS & PORTFOLIO",
+      "cvLabel": "CV / RESUME",
+      "uploadCv": "Upload your CV",
+      "maxSize": "max 8 MB",
+      "remove": "REMOVE",
+      "linksLabel": "LINKS & RESOURCES",
+      "linksHint": "Google Drive, Behance, LinkedIn, your portfolio site — anything you want us to see.",
+      "linksPlaceholder": "https://drive.google.com/... or https://www.behance.net/yourprofile",
+      "addLink": "+ ADD ANOTHER LINK",
+      "removeLink": "Remove link",
+      "sectionMore": "TELL US MORE",
+      "coverLetter": "COVER LETTER",
+      "coverLetterPlaceholder": "Why do you see yourself as the best fit for this position?",
+      "heardFrom": "HOW DID YOU HEAR ABOUT US?",
+      "heardFromPlaceholder": "Instagram, LinkedIn, a friend ...",
+      "consent": "I agree that Jasmine Digital Solutions Agency may store and process the information and files I submit for the purpose of reviewing my application.",
+      "submit": "SUBMIT APPLICATION",
+      "uploading": "UPLOADING CV...",
+      "sending": "SENDING...",
+      "applyingFor": "Applying for:",
+      "successTitle": "APPLICATION RECEIVED",
+      "successBody": "Thank you for applying to Jasmine. Our team reviews every application personally and will get back to you at the email address you provided.",
+      "submitAnother": "SUBMIT ANOTHER APPLICATION",
+      "errors": {
+        "cvRequired": "Please attach your CV / resume.",
+        "cvTooLarge": "Your CV must be smaller than 8 MB.",
+        "linksRequired": "Please add at least one link.",
+        "uploadStartFailed": "We could not start the upload. Please try again.",
+        "uploadFailed": "Your CV could not be uploaded. Check your connection and try again.",
+        "networkError": "We could not reach the server. Please check your connection and try again.",
+        "tooLarge413": "Your file is too large to send. Please upload a CV under 8 MB.",
+        "tooMany429": "Too many attempts. Please wait a moment and try again.",
+        "server500": "The server could not process your application. Please try again, or email us at info@jasmine.krd.",
+        "genericSubmit": "Your application could not be submitted. Please check your details and try again."
+      }
+    }
+  },
+  "brands": {
+    "common": {
+      "backHome": "Back to Home",
+      "partOfJasmine": "POWERED BY JASMINE",
+      "contactCta": "GET IN TOUCH",
+      "exploreOther": "Explore",
+      "piPowerGalleryTitle": "PI POWER IN ACTION",
+      "piPowerTeamEyebrow": "MEET THE CREW",
+      "piPowerTeamTitle": "THE FACES OF PI POWER",
+      "prev": "Previous",
+      "next": "Next",
+      "socials": {
+        "eyebrow": "FOLLOW US",
+        "piPowerTitle": "CONNECT WITH PI POWER",
+        "jasmineCrewTitle": "FOLLOW JASMINE CREW",
+        "featuredBadge": "FEATURED",
+        "youtubeTitle": "PI POWER ON YOUTUBE",
+        "youtubeSubtitle": "Watch full special car reviews, automotive news, and deep-dive features on our official YouTube channel.",
+        "youtubeCta": "WATCH FEATURES",
+        "whatsappLabel": "WhatsApp",
+        "instagramLabel": "Instagram",
+        "facebookLabel": "Facebook",
+        "followCta": "Follow",
+        "jasmineCrewIgTitle": "Jasmine Crew on Instagram",
+        "jasmineCrewIgSubtitle": "Explore our latest wedding, engagement, and portrait photography highlights."
+      },
+      "ai": {
+        "liveBadge": "LIVE WEB APP",
+        "howItWorksEyebrow": "HOW IT WORKS",
+        "howItWorksTitle": "FROM QUESTION TO CLARITY IN SECONDS",
+        "visitWebLabel": "VISIT OFFICIAL WEB APP",
+        "officialWebsite": "OFFICIAL WEB PLATFORM",
+        "exploreOtherAi": "EXPLORE OUR OTHER AI PLATFORMS",
+        "previewLabel": "WHAT IT DOES · PREVIEW",
+        "scrollToWeb": "GO TO WEBSITE"
+      }
+    },
+    "piPower": {
+      "name": "Pi Power",
+      "eyebrow": "POWERED BY JASMINE",
+      "tagline": "Delivering what you deserve — endless automotive thrill through the latest news, special car reviews, and limitless advertisement.",
+      "badgeLabel": "Latest News · Special Reviews · Limitless Advertisement",
+      "aboutTitle": "Endless Automotive Passion, Simplified",
+      "aboutText": "Pi Power is Jasmine's dedicated automotive media platform for car enthusiasts across Kurdistan and beyond. We bring you the latest automotive news, in-depth special car reviews, and limitless advertisement campaigns that put automotive brands in the spotlight.",
+      "stats": [
+        {
+          "title": "LATEST NEWS",
+          "subtitle": "AUTOMOTIVE UPDATES"
+        },
+        {
+          "title": "SPECIAL REVIEWS",
+          "subtitle": "IN-DEPTH CAR TESTS"
+        },
+        {
+          "title": "ADVERTISEMENT",
+          "subtitle": "LIMITLESS REACH"
+        }
+      ],
+      "highlightsTitle": "WHAT PI POWER BRINGS YOU",
+      "highlights": [
+        {
+          "category": "NEWS",
+          "title": "Latest Automotive News",
+          "description": "Up-to-the-minute coverage of new vehicle launches, supercar reveals, and major developments from the global and regional car world."
+        },
+        {
+          "category": "REVIEWS",
+          "title": "Special Car Reviews",
+          "description": "Cinematic, hands-on reviews showcasing real driving feel, design details, and performance on the road."
+        },
+        {
+          "category": "ADVERTISEMENT",
+          "title": "Limitless Advertisement",
+          "description": "High-impact creative campaigns and automotive promotions engineered to reach car enthusiasts and drive real brand visibility."
+        }
+      ],
+      "ctaTitle": "Want to feature your car or collaborate with Pi Power?",
+      "ctaSubtitle": "Reach out to the Jasmine team for vehicle reviews, automotive media coverage, and brand partnerships."
+    },
+    "jasmineCrew": {
+      "name": "Jasmine Crew",
+      "eyebrow": "WEDDING & EVENT PHOTOGRAPHY",
+      "tagline": "Professionalism you can trust — capturing weddings, engagements, and timeless portraits with elegance, care, and artistic precision.",
+      "badgeLabel": "Professionalism You Can Trust!",
+      "aboutTitle": "Timeless Moments, Captured with Trust",
+      "aboutText": "Jasmine Crew is Jasmine's dedicated photography and cinematography team for weddings, engagements, and personal celebrations. Built on professionalism you can trust, our crew blends cultural authenticity with modern editorial visuals so every smile, ceremony, and golden-hour portrait lasts forever.",
+      "stats": [
+        {
+          "title": "WEDDINGS",
+          "subtitle": "FULL CEREMONY COVERAGE"
+        },
+        {
+          "title": "PORTRAITS",
+          "subtitle": "EDITORIAL SESSIONS"
+        },
+        {
+          "title": "CINEMA",
+          "subtitle": "TIMELESS FILMS"
+        }
+      ],
+      "highlightsTitle": "WHAT JASMINE CREW OFFERS",
+      "highlights": [
+        {
+          "category": "WEDDINGS",
+          "title": "Wedding & Engagement Coverage",
+          "description": "Complete photo and video storytelling for traditional Kurdish and modern weddings, capturing every heartfelt detail from start to finish."
+        },
+        {
+          "category": "PORTRAITS",
+          "title": "Couple & Outdoor Portraits",
+          "description": "Artistic golden-hour and studio portrait sessions crafted with natural lighting, refined composition, and timeless elegance."
+        },
+        {
+          "category": "TRUST",
+          "title": "Professionalism You Can Trust",
+          "description": "A respectful, experienced, and punctual crew dedicated to making your special day effortless, comfortable, and unforgettable."
+        }
+      ],
+      "ctaTitle": "Planning your wedding or special event?",
+      "ctaSubtitle": "Get in touch with Jasmine Crew to check availability, packages, and book your photography and cinematography team.",
+      "album": {
+        "eyebrow": "SELECTED WORKS",
+        "title": "OUR PHOTOGRAPHY ALBUM",
+        "subtitle": "A curated collection of weddings, engagements, and timeless portraits captured by Jasmine Crew.",
+        "viewPhoto": "View photo",
+        "close": "Close viewer",
+        "prev": "Previous photo",
+        "next": "Next photo",
+        "bookView": "Album Book",
+        "gridView": "Gallery Grid",
+        "swipeHint": "Swipe or drag to flip pages",
+        "pageLabel": "Page",
+        "prevPage": "Previous page",
+        "nextPage": "Next page",
+        "filters": {
+          "all": "All",
+          "weddings": "Weddings",
+          "engagements": "Engagements",
+          "portraits": "Portraits"
+        },
+        "items": [
+          {
+            "title": "Garden Vows at Golden Hour",
+            "category": "Weddings",
+            "location": "Sulaimani"
+          },
+          {
+            "title": "Sunlit Courtyard Engagement",
+            "category": "Engagements",
+            "location": "Sulaimani"
+          },
+          {
+            "title": "The Floral Aisle",
+            "category": "Weddings",
+            "location": "Kurdistan"
+          },
+          {
+            "title": "Ivory & Gold Details",
+            "category": "Weddings",
+            "location": "Editorial"
+          },
+          {
+            "title": "Arch Window Bridal Portrait",
+            "category": "Portraits",
+            "location": "Studio"
+          },
+          {
+            "title": "Candlelit Reception Night",
+            "category": "Engagements",
+            "location": "Sulaimani"
+          }
+        ]
+      },
+      "booking": {
+        "offersEyebrow": "PACKAGES & OFFERS",
+        "offersTitle": "CHOOSE YOUR PACKAGE",
+        "offersSubtitle": "Select a Wedding or Graduation package below, customize with optional video add-ons, and send your booking request.",
+        "popularBadge": "MOST POPULAR",
+        "selectOffer": "Select Package",
+        "selectedOffer": "Selected ✓",
+        "tabs": {
+          "wedding": "Wedding Packages",
+          "graduations": "Graduation Packages"
+        },
+        "addonsTitle": "OPTIONAL VIDEO ADD-ONS",
+        "addonsSubtitle": "Tap to add any video coverage to your wedding package:",
+        "totalLabel": "ESTIMATED TOTAL",
+        "addons": [
+          {
+            "id": "mobile-reel",
+            "title": "Mobile Reel",
+            "price": 50
+          },
+          {
+            "id": "cinematic-video",
+            "title": "Camera Cinematic Video",
+            "price": 100
+          },
+          {
+            "id": "engagement-night-video",
+            "title": "Engagement Night Video",
+            "price": 150
+          }
+        ],
+        "offers": [
+          {
+            "id": "wedding-10",
+            "category": "wedding",
+            "eventType": "wedding",
+            "tag": "ESSENTIAL",
+            "price": 100,
+            "duration": "1h 30m",
+            "title": "10 Edited Photos",
+            "description": "Refined portrait & wedding coverage with 10 professionally edited photographs.",
+            "features": [
+              "10 professionally edited photos",
+              "Photoshoot time: 1h 30m",
+              "Optional Mobile Reel (+$50) & Cinematic Video (+$100)"
+            ]
+          },
+          {
+            "id": "wedding-15",
+            "category": "wedding",
+            "eventType": "wedding",
+            "tag": "SIGNATURE",
+            "price": 150,
+            "duration": "2h",
+            "title": "15 Edited Photos",
+            "description": "Our most popular wedding session with extended shooting time and 15 curated edits.",
+            "features": [
+              "15 professionally edited photos",
+              "Photoshoot time: 2 hours",
+              "Optional Mobile Reel (+$50) & Cinematic Video (+$100)"
+            ]
+          },
+          {
+            "id": "wedding-25",
+            "category": "wedding",
+            "eventType": "wedding",
+            "tag": "LUXURY",
+            "price": 250,
+            "duration": "3h",
+            "title": "25 Edited Photos",
+            "description": "Extended luxury wedding photography coverage with 25 signature retouched photos.",
+            "features": [
+              "25 professionally edited photos",
+              "Photoshoot time: 3 hours",
+              "Optional Mobile Reel (+$50) & Cinematic Video (+$100)"
+            ]
+          },
+          {
+            "id": "grad-reel",
+            "category": "graduations",
+            "eventType": "graduations",
+            "tag": "GRADUATION",
+            "price": 75,
+            "duration": "1h",
+            "title": "10 Photos + Mobile Reel",
+            "description": "Celebrate your graduation with 10 edited portraits and a dynamic mobile reel.",
+            "features": [
+              "10 professionally edited photos",
+              "Mobile Reel included",
+              "Photoshoot time: 1 hour"
+            ]
+          },
+          {
+            "id": "grad-cinema",
+            "category": "graduations",
+            "eventType": "graduations",
+            "tag": "GRADUATION CINEMA",
+            "price": 150,
+            "duration": "2h",
+            "title": "10 Photos + Cinematic Video",
+            "description": "Full graduation photo session paired with a professional camera cinematic video.",
+            "features": [
+              "10 professionally edited photos",
+              "Camera Cinematic Video included",
+              "Photoshoot time: 2 hours"
+            ]
+          }
+        ],
+        "formEyebrow": "QUICK BOOKING INQUIRY",
+        "formTitle": "BOOK JASMINE CREW",
+        "formSubtitle": "Share your event details below and our team will contact you shortly to confirm availability and pricing.",
+        "eventTypeLabel": "EVENT TYPE",
+        "eventTypes": {
+          "wedding": "Wedding",
+          "graduations": "Graduations",
+          "engagement": "Engagement",
+          "birthday": "Birthday",
+          "portrait": "Portrait",
+          "others": "Others"
+        },
+        "dateLabel": "DATE OF EVENT",
+        "datePlaceholder": "Select event date...",
+        "phoneLabel": "PHONE NUMBER",
+        "phonePlaceholder": "+964 7XX XXX XXXX",
+        "selectedOfferLabel": "SELECTED OFFER",
+        "noOfferSelected": "Custom / Not selected yet",
+        "noteLabel": "NOTE & REQUIREMENTS",
+        "notePlaceholder": "Tell us about your venue, city, timing, or any special requests...",
+        "submitButton": "SEND BOOKING REQUEST",
+        "submitting": "SENDING...",
+        "contactNote": "After you submit your request, our team will contact you directly.",
+        "successTitle": "Booking Submitted",
+        "successBody": "Thank you for choosing Jasmine Crew. Your booking has been submitted — we will contact you shortly.",
+        "sendAnother": "Done",
+        "error": "Could not send your request. Please check your details and try again."
+      }
+    },
+    "wilzAi": {
+      "name": "Wilz AI",
+      "eyebrow": "AUTOMOTIVE AI ASSISTANT",
+      "tagline": "Your intelligent automotive co-pilot — compare vehicles, explore real specs, diagnose questions, and find the right car in seconds.",
+      "badgeLabel": "Smart Car Comparisons · Specs · Buying Guidance",
+      "aboutTitle": "Automotive Intelligence, Built for Real Drivers",
+      "aboutText": "Wilz AI is Jasmine's specialized artificial intelligence platform dedicated to the automotive world. Whether you are comparing models before buying, checking engine specs and reliability, or exploring the right vehicle for Kurdistan roads and your budget, Wilz AI turns complex car research into clear, instant answers.",
+      "stats": [
+        {
+          "title": "CAR COMPARE",
+          "subtitle": "SIDE-BY-SIDE INSIGHTS"
+        },
+        {
+          "title": "SMART MATCH",
+          "subtitle": "TAILORED TO BUDGET"
+        },
+        {
+          "title": "SPECS & TIPS",
+          "subtitle": "INSTANT CAR ANSWERS"
+        }
+      ],
+      "capabilities": [
+        "Model Comparisons",
+        "Trim & Engine Specs",
+        "Budget Matching",
+        "Buying Advice"
+      ],
+      "steps": [
+        {
+          "title": "Ask Anything About Cars",
+          "description": "Type a car model, your budget, or compare two vehicles naturally — in English, Kurdish, or Arabic."
+        },
+        {
+          "title": "AI Analyzes Real Automotive Data",
+          "description": "Wilz AI breaks down performance, fuel efficiency, maintenance expectations, and practical trade-offs."
+        },
+        {
+          "title": "Decide With Confidence",
+          "description": "Get a clear, structured recommendation so you choose the right vehicle without hours of guesswork."
+        }
+      ],
+      "highlightsTitle": "WHAT WILZ AI DOES",
+      "highlights": [
+        {
+          "category": "COMPARISON",
+          "title": "Instant Car Comparisons",
+          "description": "Compare sedans, SUVs, and performance cars head-to-head on power, comfort, fuel economy, and resale value."
+        },
+        {
+          "category": "ADVISOR",
+          "title": "Smart Buying Recommendations",
+          "description": "Share your budget and driving style to receive curated vehicle options tailored to your everyday needs."
+        },
+        {
+          "category": "KNOWLEDGE",
+          "title": "Specs, Features & Guidance",
+          "description": "Understand trims, engines, reliability notes, and key inspection points before you visit a showroom."
+        }
+      ],
+      "preview": {
+        "tabs": ["Compare", "Specs", "Advisor"],
+        "prompt": "Compare BMW M340i vs Mercedes-AMG C43 for daily driving and weekend performance.",
+        "responseTitle": "Wilz AI Verdict",
+        "responseBody": "The BMW M340i delivers smoother inline-6 power delivery and sharper chassis balance for daily comfort, while the AMG C43 offers aggressive styling and quick all-weather traction.",
+        "metrics": [
+          { "label": "ENGINE", "value": "3.0L I6 Turbo" },
+          { "label": "0–100 KM/H", "value": "4.4 sec" },
+          { "label": "BEST FOR", "value": "Daily + Thrill" }
+        ]
+      },
+      "webCtaTitle": "Ready to try Wilz AI yourself?",
+      "webCtaSubtitle": "Launch the official Wilz AI web app to compare cars, explore specs, and get instant automotive answers.",
+      "webCtaButton": "LAUNCH WILZ AI"
+    },
+    "easyAi": {
+      "name": "Easy AI",
+      "eyebrow": "EVERYDAY MULTILINGUAL AI",
+      "tagline": "Fast, effortless AI designed for everyday work and creativity — write, translate, summarize, and solve tasks smoothly in Kurdish, Arabic, and English.",
+      "badgeLabel": "Kurdish-First · Fast Answers · Everyday Productivity",
+      "aboutTitle": "Powerful AI Made Simple for Everyone",
+      "aboutText": "Easy AI removes the friction from modern artificial intelligence. Built with native support for Kurdish (Sorani), Arabic, and English, it gives students, creators, and businesses one clean workspace to draft content, translate naturally, brainstorm ideas, and finish daily tasks in a fraction of the time.",
+      "stats": [
+        {
+          "title": "KURDISH FIRST",
+          "subtitle": "NATURAL CKB · AR · EN"
+        },
+        {
+          "title": "ALL-IN-ONE",
+          "subtitle": "WRITE · SUMMARIZE · CHAT"
+        },
+        {
+          "title": "INSTANT",
+          "subtitle": "ZERO COMPLEXITY"
+        }
+      ],
+      "capabilities": [
+        "Kurdish & Arabic Fluency",
+        "Smart Writing",
+        "Instant Summaries",
+        "Daily Assistant"
+      ],
+      "steps": [
+        {
+          "title": "Open & Choose Your Language",
+          "description": "Start chatting immediately in Kurdish, Arabic, or English with a clean, distraction-free interface."
+        },
+        {
+          "title": "Describe Your Task",
+          "description": "Ask Easy AI to write an email, translate a document, summarize notes, or brainstorm fresh ideas."
+        },
+        {
+          "title": "Copy, Refine & Move Faster",
+          "description": "Get clear, natural results right away and refine them in one click to finish your work faster."
+        }
+      ],
+      "highlightsTitle": "WHAT EASY AI DOES",
+      "highlights": [
+        {
+          "category": "LANGUAGE",
+          "title": "Native Kurdish, Arabic & English",
+          "description": "Communicate naturally in Sorani Kurdish, Arabic, or English without awkward translations or broken phrasing."
+        },
+        {
+          "category": "PRODUCTIVITY",
+          "title": "Writing, Summarizing & Ideas",
+          "description": "Draft social posts, business messages, study summaries, and creative concepts in seconds."
+        },
+        {
+          "category": "EXPERIENCE",
+          "title": "Built for Speed & Simplicity",
+          "description": "No cluttered menus or steep learning curves — just a fast, approachable AI workspace ready whenever you are."
+        }
+      ],
+      "preview": {
+        "tabs": ["Write", "Translate", "Summarize"],
+        "prompt": "Write a warm, professional announcement in Kurdish and English for our new product launch.",
+        "responseTitle": "Easy AI Draft",
+        "responseBody": "Clean bilingual copy generated instantly with natural tone, clear call-to-action, and ready-to-publish formatting for your audience.",
+        "metrics": [
+          { "label": "LANGUAGES", "value": "CKB · AR · EN" },
+          { "label": "RESPONSE", "value": "< 2 sec" },
+          { "label": "MODE", "value": "Smart Draft" }
+        ]
+      },
+      "webCtaTitle": "Ready to experience Easy AI?",
+      "webCtaSubtitle": "Visit the official Easy AI web platform and start chatting, writing, and creating in seconds.",
+      "webCtaButton": "LAUNCH EASY AI"
+    },
+    "lucidAi": {
+      "name": "Lucid AI",
+      "eyebrow": "AI STUDY & LEARNING PLATFORM",
+      "tagline": "Turn your lectures and notes into interactive study books, smart summaries, and spaced-repetition flashcards — built for modern students.",
+      "badgeLabel": "Lecture Sync · Modular Books · Smart Flashcards",
+      "aboutTitle": "Study Smarter, Retain More, Stress Less",
+      "aboutText": "Lucid AI (Lucid+) is Jasmine's AI-powered educational platform crafted for school, institute, university, and self-study learners. Upload or sync your own lectures and study materials, and Lucid AI automatically organizes them into structured modular books, clear explanations, and spaced-repetition flashcards that help you master every exam.",
+      "stats": [
+        {
+          "title": "MODULAR BOOKS",
+          "subtitle": "FROM YOUR LECTURES"
+        },
+        {
+          "title": "FLASHCARDS",
+          "subtitle": "SPACED REPETITION"
+        },
+        {
+          "title": "ALL LEVELS",
+          "subtitle": "SCHOOL TO UNIVERSITY"
+        }
+      ],
+      "capabilities": [
+        "Lecture Upload & Sync",
+        "Modular Study Books",
+        "Spaced-Repetition Cards",
+        "AI Concept Tutor"
+      ],
+      "steps": [
+        {
+          "title": "Upload Your Lectures",
+          "description": "Import your class slides, PDFs, or study notes from school, institute, or university courses."
+        },
+        {
+          "title": "Generate Books & Flashcards",
+          "description": "Lucid AI transforms dense material into structured modular study chapters and active-recall flashcards."
+        },
+        {
+          "title": "Master Every Topic",
+          "description": "Review with spaced repetition and clear AI explanations so key concepts stick long before exam day."
+        }
+      ],
+      "highlightsTitle": "WHAT LUCID AI DOES",
+      "highlights": [
+        {
+          "category": "STRUCTURED",
+          "title": "Modular Study Books",
+          "description": "Convert raw lecture slides and notes into clean, chapter-by-chapter study guides that are easy to read and revisit."
+        },
+        {
+          "category": "MEMORY",
+          "title": "Spaced-Repetition Flashcards",
+          "description": "Automatically generate smart flashcards timed to reinforce weak spots and boost long-term retention."
+        },
+        {
+          "category": "GUIDANCE",
+          "title": "Interactive AI Study Companion",
+          "description": "Break down difficult concepts step by step so students at every level can learn at their own pace."
+        }
+      ],
+      "preview": {
+        "tabs": ["Lectures", "Study Book", "Flashcards"],
+        "prompt": "Neuroscience_Lecture_04.pdf · 38 slides uploaded",
+        "responseTitle": "Chapter 4 Generated · 24 Flashcards Ready",
+        "responseBody": "Structured into 4 bite-sized study modules with key definitions highlighted and an adaptive spaced-repetition deck ready for review.",
+        "metrics": [
+          { "label": "MODULES", "value": "4 Chapters" },
+          { "label": "FLASHCARDS", "value": "24 Cards" },
+          { "label": "RETENTION", "value": "Spaced Recall" }
+        ]
+      },
+      "webCtaTitle": "Ready to upgrade how you study with Lucid AI?",
+      "webCtaSubtitle": "Open the official Lucid AI web app to upload your lectures and turn them into modular books and flashcards.",
+      "webCtaButton": "LAUNCH LUCID AI"
+    }
+  }
+}

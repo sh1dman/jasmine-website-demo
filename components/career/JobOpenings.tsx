@@ -3,6 +3,7 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
 import type { JobOpening } from "@/types/career";
+import { useLanguage } from "@/i18n/LanguageContext";
 
 function Meta({ label }: { label: string }) {
   return (
@@ -20,6 +21,18 @@ export default function JobOpenings({
   onApply: (job: JobOpening | null) => void;
 }) {
   const [openId, setOpenId] = useState<string | null>(null);
+  const { lang, t } = useLanguage();
+
+  const translateJob = (job: JobOpening) => {
+    const translated = lang !== "en" ? t.career.jobs[job.id] : undefined;
+    return {
+      title: translated?.title || job.title,
+      summary: translated?.summary || job.summary,
+      type: job.type ? t.career.jobTypes[job.type] || job.type : undefined,
+      workMode: job.workMode ? t.career.workModes[job.workMode] || job.workMode : undefined,
+      location: job.location ? t.career.locations[job.location] || job.location : undefined,
+    };
+  };
 
   return (
     <section id="openings" className="py-8 md:py-12 bg-background scroll-mt-24">
@@ -32,12 +45,12 @@ export default function JobOpenings({
           className="flex flex-wrap items-end justify-between gap-4 mb-10"
         >
           <h2 className="font-sans font-bold text-3xl md:text-4xl lg:text-5xl text-text-main tracking-tight">
-            OPEN POSITIONS
+            {t.career.openPositions}
           </h2>
           <p className="text-text-muted text-base md:text-lg">
             {jobs.length > 0
-              ? `${jobs.length} ${jobs.length === 1 ? "opportunity" : "opportunities"} available`
-              : "No listed openings right now"}
+              ? `${jobs.length} ${jobs.length === 1 ? t.career.opportunitySingular : t.career.opportunityPlural}`
+              : t.career.noOpeningsShort}
           </p>
         </motion.div>
 
@@ -51,19 +64,17 @@ export default function JobOpenings({
           >
             <span className="block w-12 h-1 bg-primary rounded-full mx-auto mb-6" />
             <h3 className="font-bold text-text-main text-xl md:text-2xl mb-3">
-              We are not hiring for a specific role at the moment
+              {t.career.noOpeningsTitle}
             </h3>
             <p className="text-text-muted text-base md:text-lg max-w-[620px] mx-auto mb-8">
-              We still want to hear from talented people. Send us an open
-              application and we will reach out the moment something that fits
-              your profile opens up.
+              {t.career.noOpeningsBody}
             </p>
             <button
               type="button"
               onClick={() => onApply(null)}
               className="px-8 py-3.5 rounded-xl bg-primary text-white font-bold text-sm md:text-base tracking-widest uppercase hover:bg-primary-hover transition-colors"
             >
-              SEND AN OPEN APPLICATION
+              {t.career.sendOpenApplication}
             </button>
           </motion.div>
         ) : (
@@ -71,6 +82,7 @@ export default function JobOpenings({
             {jobs.map((job, i) => {
               const isOpen = openId === job.id;
               const closed = job.status === "closed";
+              const display = translateJob(job);
 
               return (
                 <motion.div
@@ -90,40 +102,40 @@ export default function JobOpenings({
                       onClick={() => setOpenId(isOpen ? null : job.id)}
                       aria-expanded={isOpen}
                       aria-controls={`job-details-${job.id}`}
-                      className="flex-1 min-w-0 text-left cursor-pointer"
+                      className="flex-1 min-w-0 text-start cursor-pointer"
                     >
                       <div className="flex items-center gap-3 flex-wrap">
                         <span className="shrink-0 w-3 h-3 rounded-full bg-primary" />
                         <h3 className="font-bold text-text-main text-xl md:text-2xl group-hover:text-primary transition-colors">
-                          {job.title}
+                          {display.title}
                         </h3>
                         {closed && (
                           <span className="px-2.5 py-0.5 rounded-full bg-text-muted/15 text-text-muted text-xs font-bold tracking-widest uppercase">
-                            CLOSED
+                            {t.career.closed}
                           </span>
                         )}
                       </div>
-                      <div className="flex flex-wrap gap-2 mt-4 md:pl-6">
-                        {job.type && <Meta label={job.type} />}
-                        {job.workMode && <Meta label={job.workMode} />}
-                        {job.location && <Meta label={job.location} />}
+                      <div className="flex flex-wrap gap-2 mt-4 md:ps-6">
+                        {display.type && <Meta label={display.type} />}
+                        {display.workMode && <Meta label={display.workMode} />}
+                        {display.location && <Meta label={display.location} />}
                       </div>
                     </button>
 
-                    <div className="flex items-center gap-3 shrink-0 md:pl-6">
+                    <div className="flex items-center gap-3 shrink-0 md:ps-6">
                       {!closed && (
                         <button
                           type="button"
                           onClick={() => onApply(job)}
                           className="px-6 py-2.5 rounded-xl bg-primary text-white font-bold text-xs md:text-sm tracking-widest uppercase hover:bg-primary-hover transition-colors"
                         >
-                          APPLY
+                          {t.career.apply}
                         </button>
                       )}
                       <button
                         type="button"
                         onClick={() => setOpenId(isOpen ? null : job.id)}
-                        aria-label={isOpen ? "Hide details" : "Show details"}
+                        aria-label={isOpen ? t.career.hideDetails : t.career.showDetails}
                         aria-expanded={isOpen}
                         className="p-1 text-text-muted hover:text-primary transition-colors"
                       >
@@ -160,19 +172,19 @@ export default function JobOpenings({
                         id={`job-details-${job.id}`}
                         className="overflow-hidden"
                       >
-                        <div className="px-6 md:px-8 pb-8 md:pl-[3.5rem] space-y-8">
+                        <div className="px-6 md:px-8 pb-8 md:ps-[3.5rem] space-y-8">
                           <div className="h-px w-full bg-card-border" />
 
-                          {job.summary && (
+                          {display.summary && (
                             <p className="text-text-muted text-base md:text-lg lg:text-xl leading-relaxed whitespace-pre-line">
-                              {job.summary}
+                              {display.summary}
                             </p>
                           )}
 
                           {job.deadline && (
                             <div>
                               <p className="text-xs font-bold text-text-main tracking-widest uppercase">
-                                APPLY BEFORE
+                                {t.career.applyBefore}
                               </p>
                               <p className="text-text-muted text-base mt-1">
                                 {job.deadline}
@@ -186,7 +198,7 @@ export default function JobOpenings({
                               onClick={() => onApply(job)}
                               className="px-8 py-3.5 rounded-xl bg-primary text-white font-bold text-sm tracking-widest uppercase hover:bg-primary-hover transition-colors"
                             >
-                              APPLY FOR THIS ROLE
+                              {t.career.applyForThisRole}
                             </button>
                           )}
                         </div>

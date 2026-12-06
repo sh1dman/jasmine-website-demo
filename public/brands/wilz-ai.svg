@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <!-- Crisp vector recreation of the Wilz AI royal blue rounded icon -->
+  <rect width="128" height="128" rx="28" fill="#2E3192" />
+  <g fill="#FFFFFF">
+    <!-- W -->
+    <path d="M14 45 H24.5 V70 H27.5 V45 H37.5 V70 H40.5 V45 H51 V83 H14 V45 Z" />
+    <!-- i -->
+    <rect x="54.5" y="45" width="9.5" height="10" rx="1" />
+    <rect x="54.5" y="58" width="9.5" height="25" rx="1" />
+    <!-- l -->
+    <rect x="67.5" y="45" width="9.5" height="38" rx="1" />
+    <!-- Z -->
+    <path d="M80.5 45 H103 C109.5 45 114 49.5 114 56 V66.5 H93.5 V70.5 H114 V83 H80.5 V62.5 H101.5 V57.5 H80.5 V45 Z" />
+  </g>
+</svg>

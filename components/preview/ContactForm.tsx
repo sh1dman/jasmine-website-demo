@@ -2,8 +2,10 @@
 
 import { motion } from "framer-motion";
 import { useState } from "react";
+import { useLanguage } from "@/i18n/LanguageContext";
 
 export default function ContactForm() {
+  const { t } = useLanguage();
   const [formData, setFormData] = useState({
     name: "",
     organization: "",
@@ -52,7 +54,7 @@ export default function ContactForm() {
           transition={{ duration: 0.6 }}
           className="font-sans font-normal text-3xl md:text-4xl lg:text-5xl text-text-main mb-10 tracking-tight"
         >
-          ASK A QUESTION
+          {t.contact.title}
         </motion.h2>
 
         <motion.form
@@ -67,28 +69,28 @@ export default function ContactForm() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>
               <label className="block text-base font-bold text-text-main tracking-widest uppercase mb-2">
-                NAME
+                {t.contact.name}
               </label>
               <input
                 type="text"
                 name="name"
                 value={formData.name}
                 onChange={handleChange}
-                placeholder="Your name ..."
+                placeholder={t.contact.namePlaceholder}
                 className={inputClasses}
                 required
               />
             </div>
             <div>
               <label className="block text-base font-bold text-text-main tracking-widest uppercase mb-2">
-                ORGANIZATION
+                {t.contact.organization}
               </label>
               <input
                 type="text"
                 name="organization"
                 value={formData.organization}
                 onChange={handleChange}
-                placeholder="Your Company ..."
+                placeholder={t.contact.organizationPlaceholder}
                 className={inputClasses}
               />
             </div>
@@ -98,27 +100,27 @@ export default function ContactForm() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>
               <label className="block text-base font-bold text-text-main tracking-widest uppercase mb-2">
-                POSITION
+                {t.contact.position}
               </label>
               <input
                 type="text"
                 name="position"
                 value={formData.position}
                 onChange={handleChange}
-                placeholder="Your Current Position..."
+                placeholder={t.contact.positionPlaceholder}
                 className={inputClasses}
               />
             </div>
             <div>
               <label className="block text-base font-bold text-text-main tracking-widest uppercase mb-2">
-                E-MAIL
+                {t.contact.email}
               </label>
               <input
                 type="email"
                 name="email"
                 value={formData.email}
                 onChange={handleChange}
-                placeholder="name@company.com"
+                placeholder={t.contact.emailPlaceholder}
                 className={inputClasses}
                 required
               />
@@ -129,27 +131,27 @@ export default function ContactForm() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>
               <label className="block text-base font-bold text-text-main tracking-widest uppercase mb-2">
-                SUBJECT
+                {t.contact.subject}
               </label>
               <input
                 type="text"
                 name="subject"
                 value={formData.subject}
                 onChange={handleChange}
-                placeholder="Your Current Position..."
+                placeholder={t.contact.subjectPlaceholder}
                 className={inputClasses}
               />
             </div>
             <div>
               <label className="block text-base font-bold text-text-main tracking-widest uppercase mb-2">
-                PHONE
+                {t.contact.phone}
               </label>
               <input
                 type="tel"
                 name="phone"
                 value={formData.phone}
                 onChange={handleChange}
-                placeholder="+123 123 456 789"
+                placeholder={t.contact.phonePlaceholder}
                 className={inputClasses}
               />
             </div>
@@ -158,14 +160,14 @@ export default function ContactForm() {
           {/* Row 4: Message */}
           <div>
             <label className="block text-base font-bold text-text-main tracking-widest uppercase mb-2">
-              MESSAGE
+              {t.contact.message}
             </label>
             <input
               type="text"
               name="message"
               value={formData.message}
               onChange={handleChange}
-              placeholder="Tell us what you want to tell us..."
+              placeholder={t.contact.messagePlaceholder}
               className={inputClasses}
               required
             />
@@ -178,18 +180,18 @@ export default function ContactForm() {
               className="px-10 py-4 rounded-xl bg-primary text-white font-bold text-lg tracking-widest uppercase hover:bg-primary-hover transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {status === "loading"
-                ? "SENDING..."
+                ? t.contact.sending
                 : status === "success"
-                ? "SENT ✓"
-                : "SEND MESSAGE"}
+                ? t.contact.sent
+                : t.contact.send}
             </button>
           </div>
 
           {status === "success" && (
-            <p className="text-lg text-green-600 font-normal tracking-wide">Thank you! We&apos;ll get back to you soon.</p>
+            <p className="text-lg text-green-600 font-normal tracking-wide">{t.contact.success}</p>
           )}
           {status === "error" && (
-            <p className="text-lg text-primary font-normal tracking-wide">Something went wrong. Please try again.</p>
+            <p className="text-lg text-primary font-normal tracking-wide">{t.contact.error}</p>
           )}
         </motion.form>
       </div>
