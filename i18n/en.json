@@ -255,7 +255,7 @@
       "ai": {
         "liveBadge": "LIVE WEB APP",
         "howItWorksEyebrow": "HOW IT WORKS",
-        "howItWorksTitle": "FROM QUESTION TO CLARITY IN SECONDS",
+        "howItWorksTitle": "INSTANT ANSWERS, CRYSTAL CLARITY.",
         "visitWebLabel": "VISIT OFFICIAL WEB APP",
         "officialWebsite": "OFFICIAL WEB PLATFORM",
         "exploreOtherAi": "EXPLORE OUR OTHER AI PLATFORMS",
@@ -289,7 +289,7 @@
         {
           "category": "NEWS",
           "title": "Latest Automotive News",
-          "description": "Up-to-the-minute coverage of new vehicle launches, supercar reveals, and major developments from the global and regional car world."
+          "description": "Up to Date coverage of new vehicle launches, supercar reveals, and major developments from the global and regional car world."
         },
         {
           "category": "REVIEWS",
@@ -330,7 +330,7 @@
       "highlights": [
         {
           "category": "WEDDINGS",
-          "title": "Wedding & Engagement Coverage",
+          "title": "Capturing Wedding & Engagement",
           "description": "Complete photo and video storytelling for traditional Kurdish and modern weddings, capturing every heartfelt detail from start to finish."
         },
         {
@@ -596,14 +596,27 @@
         }
       ],
       "preview": {
-        "tabs": ["Compare", "Specs", "Advisor"],
+        "tabs": [
+          "Compare",
+          "Specs",
+          "Advisor"
+        ],
         "prompt": "Compare BMW M340i vs Mercedes-AMG C43 for daily driving and weekend performance.",
         "responseTitle": "Wilz AI Verdict",
         "responseBody": "The BMW M340i delivers smoother inline-6 power delivery and sharper chassis balance for daily comfort, while the AMG C43 offers aggressive styling and quick all-weather traction.",
         "metrics": [
-          { "label": "ENGINE", "value": "3.0L I6 Turbo" },
-          { "label": "0–100 KM/H", "value": "4.4 sec" },
-          { "label": "BEST FOR", "value": "Daily + Thrill" }
+          {
+            "label": "ENGINE",
+            "value": "3.0L I6 Turbo"
+          },
+          {
+            "label": "0–100 KM/H",
+            "value": "4.4 sec"
+          },
+          {
+            "label": "BEST FOR",
+            "value": "Daily + Thrill"
+          }
         ]
       },
       "webCtaTitle": "Ready to try Wilz AI yourself?",
@@ -666,18 +679,31 @@
         {
           "category": "EXPERIENCE",
           "title": "Built for Speed & Simplicity",
-          "description": "No cluttered menus or steep learning curves — just a fast, approachable AI workspace ready whenever you are."
+          "description": "Clean, intuitive, and distraction-free — just a fast, approachable AI workspace ready whenever you are."
         }
       ],
       "preview": {
-        "tabs": ["Write", "Translate", "Summarize"],
+        "tabs": [
+          "Write",
+          "Translate",
+          "Summarize"
+        ],
         "prompt": "Write a warm, professional announcement in Kurdish and English for our new product launch.",
         "responseTitle": "Easy AI Draft",
         "responseBody": "Clean bilingual copy generated instantly with natural tone, clear call-to-action, and ready-to-publish formatting for your audience.",
         "metrics": [
-          { "label": "LANGUAGES", "value": "CKB · AR · EN" },
-          { "label": "RESPONSE", "value": "< 2 sec" },
-          { "label": "MODE", "value": "Smart Draft" }
+          {
+            "label": "LANGUAGES",
+            "value": "CKB · AR · EN"
+          },
+          {
+            "label": "RESPONSE",
+            "value": "< 2 sec"
+          },
+          {
+            "label": "MODE",
+            "value": "Smart Draft"
+          }
         ]
       },
       "webCtaTitle": "Ready to experience Easy AI?",
@@ -744,14 +770,27 @@
         }
       ],
       "preview": {
-        "tabs": ["Lectures", "Study Book", "Flashcards"],
+        "tabs": [
+          "Lectures",
+          "Study Book",
+          "Flashcards"
+        ],
         "prompt": "Neuroscience_Lecture_04.pdf · 38 slides uploaded",
         "responseTitle": "Chapter 4 Generated · 24 Flashcards Ready",
         "responseBody": "Structured into 4 bite-sized study modules with key definitions highlighted and an adaptive spaced-repetition deck ready for review.",
         "metrics": [
-          { "label": "MODULES", "value": "4 Chapters" },
-          { "label": "FLASHCARDS", "value": "24 Cards" },
-          { "label": "RETENTION", "value": "Spaced Recall" }
+          {
+            "label": "MODULES",
+            "value": "4 Chapters"
+          },
+          {
+            "label": "FLASHCARDS",
+            "value": "24 Cards"
+          },
+          {
+            "label": "RETENTION",
+            "value": "Spaced Recall"
+          }
         ]
       },
       "webCtaTitle": "Ready to upgrade how you study with Lucid AI?",

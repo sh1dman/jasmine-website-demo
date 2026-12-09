@@ -309,8 +309,12 @@ function CustomDatePicker({
 }
 
 export default function JasmineCrewBooking() {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   const booking = t.brands.jasmineCrew.booking;
+  const fmtNum = (n: number | string) =>
+    lang === "ku"
+      ? String(n).replace(/\d/g, (d) => "٠١٢٣٤٥٦٧٨٩"[Number(d)])
+      : String(n);
 
   const [offerTab, setOfferTab] = useState<"wedding" | "graduations">("wedding");
   const [selectedOfferId, setSelectedOfferId] = useState<string>("wedding-15");
@@ -576,7 +580,7 @@ export default function JasmineCrewBooking() {
                           isSelected ? "text-[#FAF0D7]" : "text-[#2D5A3D] dark:text-[#FAF0D7]"
                         }`}
                       >
-                        ${offer.price}
+                        ${fmtNum(offer.price)}
                       </span>
                       <span
                         className={`px-3 py-1 rounded-full text-[11px] font-semibold ${
@@ -672,7 +676,7 @@ export default function JasmineCrewBooking() {
                       dir="ltr"
                       className="text-sm font-bold text-[#2D5A3D] dark:text-[#FAF0D7]"
                     >
-                      ${estimatedTotal}
+                      ${fmtNum(estimatedTotal)}
                     </span>
                   </div>
                 )}
@@ -728,7 +732,7 @@ export default function JasmineCrewBooking() {
                             : "text-[#2D5A3D] dark:text-[#86C89E]"
                         }`}
                       >
-                        +${addon.price}
+                        +${fmtNum(addon.price)}
                       </span>
                     </button>
                   );
@@ -771,7 +775,7 @@ export default function JasmineCrewBooking() {
                   </span>
                   <span className="text-xs md:text-sm font-semibold text-text-main">
                     {selectedOfferObj
-                      ? `${selectedOfferObj.title}${estimatedTotal > 0 ? ` · $${estimatedTotal}` : ""}`
+                      ? `${selectedOfferObj.title}${estimatedTotal > 0 ? ` · $${fmtNum(estimatedTotal)}` : ""}`
                       : booking.noOfferSelected}
                   </span>
                 </div>
