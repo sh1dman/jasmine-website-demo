@@ -9,6 +9,7 @@ import {
   isFieldRequired,
   type JobOpening,
 } from "@/types/career";
+import { useLanguage, type Translations } from "@/i18n/LanguageContext";
 
 const inputClasses =
   "w-full px-5 py-4 rounded-xl border border-card-border bg-card text-text-main text-base md:text-lg placeholder:text-text-muted/50 outline-none focus:border-primary/50 focus:ring-2 focus:ring-primary/10 transition-all font-sans";
@@ -42,26 +43,29 @@ async function readJson(res: Response) {
  * Turns a bare HTTP status into something an applicant can act on. Without
  * this, any non-JSON failure surfaced as an unhelpful "something went wrong".
  */
-function describeFailure(statusCode: number) {
+function describeFailure(
+  statusCode: number,
+  errors: Translations["career"]["form"]["errors"]
+) {
   if (statusCode === 413) {
-    return "Your file is too large to send. Please upload a CV under 8 MB.";
+    return errors.tooLarge413;
   }
   if (statusCode === 429) {
-    return "Too many attempts. Please wait a moment and try again.";
+    return errors.tooMany429;
   }
   if (statusCode >= 500) {
-    return `The server could not process your application (error ${statusCode}). Please try again, or email us at info@jasmine.krd.`;
+    return errors.server500;
   }
-  return `Your application could not be submitted (error ${statusCode}). Please check your details and try again.`;
+  return errors.genericSubmit;
 }
 
 /** Small "(optional)" tag shown next to labels that this role does not require. */
-function Optional({ show }: { show: boolean }) {
+function Optional({ show, label }: { show: boolean; label: string }) {
   if (!show) return null;
   return (
     <span className="text-text-muted font-medium normal-case tracking-normal">
       {" "}
-      (optional)
+      {label}
     </span>
   );
 }
@@ -78,12 +82,14 @@ function CvField({
   onClear: () => void;
 }) {
   const inputRef = useRef<HTMLInputElement>(null);
+  const { t } = useLanguage();
+  const f = t.career.form;
 
   return (
     <div>
       <label htmlFor="cv" className={labelClasses}>
-        CV / RESUME
-        <Optional show={!required} />
+        {f.cvLabel}
+        <Optional show={!required} label={f.optional} />
       </label>
       <input
         ref={inputRef}
@@ -122,14 +128,14 @@ function CvField({
             }}
             className="shrink-0 text-sm font-bold tracking-widest uppercase text-primary hover:text-primary-hover transition-colors"
           >
-            REMOVE
+            {f.remove}
           </button>
         </div>
       ) : (
         <button
           type="button"
           onClick={() => inputRef.current?.click()}
-          className="w-full flex items-center gap-4 px-5 py-4 rounded-xl border border-dashed border-card-border bg-card hover:border-primary/50 transition-colors text-left"
+          className="w-full flex items-center gap-4 px-5 py-4 rounded-xl border border-dashed border-card-border bg-card hover:border-primary/50 transition-colors text-start"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -149,10 +155,10 @@ function CvField({
           </svg>
           <span className="min-w-0">
             <span className="block text-text-main text-base md:text-lg">
-              Upload your CV
+              {f.uploadCv}
             </span>
             <span className="block text-text-muted text-sm">
-              {CV_EXTENSIONS.join(", ").toUpperCase()} — max 8 MB
+              {CV_EXTENSIONS.join(", ").toUpperCase()} — {f.maxSize}
             </span>
           </span>
         </button>
@@ -179,9 +185,14 @@ export default function ApplicationForm({
   >("idle");
   const [errorMessage, setErrorMessage] = useState("");
 
+  const { lang, t } = useLanguage();
+  const f = t.career.form;
   const openJobs = jobs.filter((j) => j.status !== "closed");
   const selectedJob = jobs.find((j) => j.id === selectedKey) || null;
   const jobTitle = selectedJob ? selectedJob.title : GENERAL_APPLICATION;
+  const displayJobTitle = selectedJob
+    ? (lang !== "en" && t.career.jobs[selectedJob.id]?.title) || selectedJob.title
+    : t.career.generalApplication;
 
   // Which questions this particular role requires — configured per job in the
   // admin dashboard, so one opening can demand a cover letter while another
@@ -206,17 +217,17 @@ export default function ApplicationForm({
 
     if (req("cv") && !cv) {
       setStatus("error");
-      setErrorMessage("Please attach your CV / resume.");
+      setErrorMessage(f.errors.cvRequired);
       return;
     }
     if (cv && cv.size > MAX_CV_BYTES) {
       setStatus("error");
-      setErrorMessage("Your CV must be smaller than 8 MB.");
+      setErrorMessage(f.errors.cvTooLarge);
       return;
     }
     if (req("links") && !links.some((l) => l.trim())) {
       setStatus("error");
-      setErrorMessage("Please add at least one link.");
+      setErrorMessage(f.errors.linksRequired);
       return;
     }
 
@@ -236,7 +247,7 @@ export default function ApplicationForm({
         if (!ticket.ok) {
           setStatus("error");
           setErrorMessage(
-            ticketJson?.error || "We could not start the upload. Please try again."
+            ticketJson?.error || f.errors.uploadStartFailed
           );
           return;
         }
@@ -247,9 +258,7 @@ export default function ApplicationForm({
         });
         if (!put.ok) {
           setStatus("error");
-          setErrorMessage(
-            "Your CV could not be uploaded. Check your connection and try again."
-          );
+          setErrorMessage(f.errors.uploadFailed);
           return;
         }
         cvPath = ticketJson.path;
@@ -283,13 +292,11 @@ export default function ApplicationForm({
         });
       } else {
         setStatus("error");
-        setErrorMessage(json?.error || describeFailure(res.status));
+        setErrorMessage(json?.error || describeFailure(res.status, f.errors));
       }
     } catch {
       setStatus("error");
-      setErrorMessage(
-        "We could not reach the server. Please check your connection and try again."
-      );
+      setErrorMessage(f.errors.networkError);
     }
   };
 
@@ -320,19 +327,17 @@ export default function ApplicationForm({
               </svg>
             </div>
             <h2 className="font-sans font-bold text-2xl md:text-4xl text-text-main tracking-tight mb-4">
-              APPLICATION RECEIVED
+              {f.successTitle}
             </h2>
             <p className="text-text-muted text-base md:text-xl leading-relaxed max-w-[640px] mx-auto mb-8">
-              Thank you for applying to Jasmine. Our team reviews every
-              application personally and will get back to you at the email
-              address you provided.
+              {f.successBody}
             </p>
             <button
               type="button"
               onClick={() => setStatus("idle")}
               className="px-8 py-3.5 rounded-xl border border-card-border bg-background text-text-main font-bold text-sm tracking-widest uppercase hover:border-primary hover:text-primary transition-colors"
             >
-              SUBMIT ANOTHER APPLICATION
+              {f.submitAnother}
             </button>
           </motion.div>
         </div>
@@ -350,7 +355,7 @@ export default function ApplicationForm({
           transition={{ duration: 0.6 }}
           className="font-sans font-bold text-3xl md:text-4xl lg:text-5xl text-text-main mb-3 tracking-tight"
         >
-          APPLY FOR A POSITION
+          {f.heading}
         </motion.h2>
         <motion.p
           initial={{ opacity: 0, y: 20 }}
@@ -359,8 +364,7 @@ export default function ApplicationForm({
           transition={{ duration: 0.6, delay: 0.05 }}
           className="text-text-muted text-base md:text-lg max-w-[760px] mb-10"
         >
-          Fill in your details below. Fields marked as optional can be left
-          empty.
+          {f.subtitle}
         </motion.p>
 
         <motion.form
@@ -384,22 +388,22 @@ export default function ApplicationForm({
           {/* --- Position --- */}
           <div>
             <label htmlFor="jobSelect" className={labelClasses}>
-              POSITION YOU ARE APPLYING FOR
+              {f.positionLabel}
             </label>
             <select
               id="jobSelect"
               value={selectedKey}
               onChange={(e) => onSelectedKeyChange(e.target.value)}
-              className={`${inputClasses} cursor-pointer appearance-none bg-[length:18px] bg-[right_1.25rem_center] bg-no-repeat pr-12`}
+              className={`${inputClasses} cursor-pointer appearance-none bg-[length:18px] bg-[right_1.25rem_center] rtl:bg-[left_1.25rem_center] bg-no-repeat pe-12`}
               style={{
                 backgroundImage:
                   "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E\")",
               }}
             >
-              <option value="">{GENERAL_APPLICATION}</option>
+              <option value="">{t.career.generalApplication}</option>
               {openJobs.map((job) => (
                 <option key={job.id} value={job.id}>
-                  {job.title}
+                  {(lang !== "en" && t.career.jobs[job.id]?.title) || job.title}
                 </option>
               ))}
             </select>
@@ -408,14 +412,13 @@ export default function ApplicationForm({
           {/* --- Personal details --- */}
           <div className="space-y-6">
             <h3 className="text-lg md:text-xl font-bold text-text-main tracking-widest uppercase flex items-center gap-3">
-              <span className="w-2.5 h-2.5 rounded-full bg-primary" /> YOUR
-              DETAILS
+              <span className="w-2.5 h-2.5 rounded-full bg-primary" /> {f.sectionDetails}
             </h3>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div>
                 <label htmlFor="fullName" className={labelClasses}>
-                  FULL NAME
+                  {f.fullName}
                 </label>
                 <input
                   id="fullName"
@@ -423,14 +426,14 @@ export default function ApplicationForm({
                   name="fullName"
                   value={form.fullName}
                   onChange={handleChange}
-                  placeholder="Your full name ..."
+                  placeholder={f.fullNamePlaceholder}
                   className={inputClasses}
                   required
                 />
               </div>
               <div>
                 <label htmlFor="email" className={labelClasses}>
-                  E-MAIL
+                  {f.email}
                 </label>
                 <input
                   id="email"
@@ -438,7 +441,7 @@ export default function ApplicationForm({
                   name="email"
                   value={form.email}
                   onChange={handleChange}
-                  placeholder="name@email.com"
+                  placeholder={f.emailPlaceholder}
                   className={inputClasses}
                   required
                 />
@@ -448,8 +451,8 @@ export default function ApplicationForm({
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div>
                 <label htmlFor="phone" className={labelClasses}>
-                  CONTACT NUMBER
-                  <Optional show={!req("phone")} />
+                  {f.phone}
+                  <Optional show={!req("phone")} label={f.optional} />
                 </label>
                 <input
                   id="phone"
@@ -459,15 +462,15 @@ export default function ApplicationForm({
                   name="phone"
                   value={form.phone}
                   onChange={handleChange}
-                  placeholder="+964 7XX XXX XXX"
+                  placeholder={f.phonePlaceholder}
                   className={inputClasses}
                   required={req("phone")}
                 />
               </div>
               <div>
                 <label htmlFor="location" className={labelClasses}>
-                  LOCATION
-                  <Optional show={!req("location")} />
+                  {f.location}
+                  <Optional show={!req("location")} label={f.optional} />
                 </label>
                 <input
                   id="location"
@@ -475,7 +478,7 @@ export default function ApplicationForm({
                   name="location"
                   value={form.location}
                   onChange={handleChange}
-                  placeholder="City, Country"
+                  placeholder={f.locationPlaceholder}
                   className={inputClasses}
                   required={req("location")}
                 />
@@ -486,8 +489,7 @@ export default function ApplicationForm({
           {/* --- Documents & portfolio --- */}
           <div className="space-y-6">
             <h3 className="text-lg md:text-xl font-bold text-text-main tracking-widest uppercase flex items-center gap-3">
-              <span className="w-2.5 h-2.5 rounded-full bg-primary" /> DOCUMENTS
-              &amp; PORTFOLIO
+              <span className="w-2.5 h-2.5 rounded-full bg-primary" /> {f.sectionDocuments}
             </h3>
 
             <CvField
@@ -499,12 +501,11 @@ export default function ApplicationForm({
 
             <div>
               <span className={labelClasses}>
-                LINKS &amp; RESOURCES
-                <Optional show={!req("links")} />
+                {f.linksLabel}
+                <Optional show={!req("links")} label={f.optional} />
               </span>
               <p className="text-text-muted text-sm md:text-base -mt-1 mb-3">
-                Google Drive, Behance, LinkedIn, your portfolio site — anything
-                you want us to see.
+                {f.linksHint}
               </p>
               <div className="space-y-3">
                 {links.map((link, i) => (
@@ -513,7 +514,7 @@ export default function ApplicationForm({
                       type="text"
                       value={link}
                       onChange={(e) => updateLink(i, e.target.value)}
-                      placeholder="https://drive.google.com/... or https://www.behance.net/yourprofile"
+                      placeholder={f.linksPlaceholder}
                       className={inputClasses}
                       aria-label={`Link ${i + 1}`}
                     />
@@ -523,7 +524,7 @@ export default function ApplicationForm({
                         onClick={() =>
                           setLinks((prev) => prev.filter((_, idx) => idx !== i))
                         }
-                        aria-label="Remove link"
+                        aria-label={f.removeLink}
                         className="shrink-0 w-14 rounded-xl border border-card-border bg-card text-text-muted hover:text-primary hover:border-primary/50 transition-colors flex items-center justify-center"
                       >
                         <svg
@@ -551,7 +552,7 @@ export default function ApplicationForm({
                   onClick={() => setLinks((prev) => [...prev, ""])}
                   className="mt-3 text-sm font-bold tracking-widest uppercase text-primary hover:text-primary-hover transition-colors"
                 >
-                  + ADD ANOTHER LINK
+                  {f.addLink}
                 </button>
               )}
             </div>
@@ -560,14 +561,13 @@ export default function ApplicationForm({
           {/* --- Cover letter --- */}
           <div className="space-y-6">
             <h3 className="text-lg md:text-xl font-bold text-text-main tracking-widest uppercase flex items-center gap-3">
-              <span className="w-2.5 h-2.5 rounded-full bg-primary" /> TELL US
-              MORE
+              <span className="w-2.5 h-2.5 rounded-full bg-primary" /> {f.sectionMore}
             </h3>
 
             <div>
               <label htmlFor="coverLetter" className={labelClasses}>
-                COVER LETTER
-                <Optional show={!req("coverLetter")} />
+                {f.coverLetter}
+                <Optional show={!req("coverLetter")} label={f.optional} />
               </label>
               <textarea
                 id="coverLetter"
@@ -575,7 +575,7 @@ export default function ApplicationForm({
                 rows={7}
                 value={form.coverLetter}
                 onChange={handleChange}
-                placeholder="Why do you see yourself as the best fit for this position?"
+                placeholder={f.coverLetterPlaceholder}
                 className={`${inputClasses} resize-y leading-relaxed`}
                 maxLength={6000}
                 required={req("coverLetter")}
@@ -587,8 +587,8 @@ export default function ApplicationForm({
 
             <div>
               <label htmlFor="heardFrom" className={labelClasses}>
-                HOW DID YOU HEAR ABOUT US?
-                <Optional show={!req("heardFrom")} />
+                {f.heardFrom}
+                <Optional show={!req("heardFrom")} label={f.optional} />
               </label>
               <input
                 id="heardFrom"
@@ -596,7 +596,7 @@ export default function ApplicationForm({
                 name="heardFrom"
                 value={form.heardFrom}
                 onChange={handleChange}
-                placeholder="Instagram, LinkedIn, a friend ..."
+                placeholder={f.heardFromPlaceholder}
                 className={inputClasses}
                 required={req("heardFrom")}
               />
@@ -614,9 +614,7 @@ export default function ApplicationForm({
                 className="mt-1.5 w-5 h-5 shrink-0 accent-[#eb393d] cursor-pointer"
               />
               <span className="text-text-muted text-base md:text-lg leading-relaxed">
-                I agree that Jasmine Digital Solutions Agency may store and
-                process the information and files I submit for the purpose of
-                reviewing my application.
+                {f.consent}
               </span>
             </label>
 
@@ -627,14 +625,14 @@ export default function ApplicationForm({
                 className="px-10 py-4 rounded-xl bg-primary text-white font-bold text-base md:text-lg tracking-widest uppercase hover:bg-primary-hover transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {status === "uploading"
-                  ? "UPLOADING CV..."
+                  ? f.uploading
                   : status === "loading"
-                  ? "SENDING..."
-                  : "SUBMIT APPLICATION"}
+                  ? f.sending
+                  : f.submit}
               </button>
               <p className="text-text-muted text-sm md:text-base">
-                Applying for:{" "}
-                <span className="text-text-main font-bold">{jobTitle}</span>
+                {f.applyingFor}{" "}
+                <span className="text-text-main font-bold">{displayJobTitle}</span>
               </p>
             </div>
 

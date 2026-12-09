@@ -15,6 +15,15 @@ export const metadata: Metadata = {
   title: siteTitle,
   description: siteDescription,
   applicationName: siteName,
+  icons: {
+    icon: [
+      {
+        url: "/favicon-transparent.svg?v=2",
+        type: "image/svg+xml",
+      },
+    ],
+    shortcut: "/favicon-transparent.svg?v=2",
+  },
   openGraph: {
     type: "website",
     url: siteUrl,
@@ -36,8 +45,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="ku" dir="rtl" suppressHydrationWarning>
       <head>
+        <link rel="icon" href="/favicon-transparent.svg?v=2" type="image/svg+xml" />
         <link rel="preconnect" href="/" />
         <link rel="dns-prefetch" href="/" />
       </head>

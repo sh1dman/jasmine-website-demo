@@ -2,6 +2,7 @@
 
 import { motion, AnimatePresence } from "framer-motion";
 import { useCallback, useEffect, useState } from "react";
+import { useLanguage } from "@/i18n/LanguageContext";
 
 interface HeroSlide {
   src: string;
@@ -14,11 +15,16 @@ const defaultSlides: HeroSlide[] = [
   { src: "/heroPagePicture.jpg", alt: "Hero slide 1" },
 ];
 
-export default function Hero({ data }: { data?: any }) {
-  const slides: HeroSlide[] =
-    data?.slides?.filter((s: any) => s.src || s.tabletSrc || s.mobileSrc).length > 0
-      ? data.slides.filter((s: any) => s.src || s.tabletSrc || s.mobileSrc)
-      : defaultSlides;
+interface HeroData {
+  slides?: HeroSlide[];
+}
+
+export default function Hero({ data }: { data?: HeroData }) {
+  const { t, isRtl } = useLanguage();
+  const validSlides = (data?.slides || []).filter(
+    (s: HeroSlide) => s.src || s.tabletSrc || s.mobileSrc
+  );
+  const slides: HeroSlide[] = validSlides.length > 0 ? validSlides : defaultSlides;
 
   const [current, setCurrent] = useState(0);
   const [direction, setDirection] = useState(1);
@@ -105,7 +111,7 @@ export default function Hero({ data }: { data?: any }) {
           <>
             <button
               onClick={goPrev}
-              aria-label="Previous slide"
+              aria-label={t.hero.prevSlide}
               className="absolute left-4 md:left-8 top-1/2 -translate-y-1/2 z-30 w-10 h-10 md:w-12 md:h-12 rounded-full bg-black/30 hover:bg-[#E33A38] border border-white/20 hover:border-[#E33A38] flex items-center justify-center text-white transition-all duration-300 backdrop-blur-sm"
             >
               <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth={2.5} viewBox="0 0 24 24">
@@ -114,7 +120,7 @@ export default function Hero({ data }: { data?: any }) {
             </button>
             <button
               onClick={goNext}
-              aria-label="Next slide"
+              aria-label={t.hero.nextSlide}
               className="absolute right-4 md:right-8 top-1/2 -translate-y-1/2 z-30 w-10 h-10 md:w-12 md:h-12 rounded-full bg-black/30 hover:bg-[#E33A38] border border-white/20 hover:border-[#E33A38] flex items-center justify-center text-white transition-all duration-300 backdrop-blur-sm"
             >
               <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth={2.5} viewBox="0 0 24 24">
@@ -131,26 +137,26 @@ export default function Hero({ data }: { data?: any }) {
               initial={{ scaleX: 0 }}
               animate={{ scaleX: 1 }}
               transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-              className="w-5 md:w-10 lg:w-14 xl:w-[70px] bg-[#E33A38] origin-left"
+              className="w-5 md:w-10 lg:w-14 xl:w-[70px] bg-[#E33A38] origin-left rtl:origin-right"
             />
-            <div className="flex flex-col pl-4 md:pl-6 py-2 justify-center">
+            <div className="flex flex-col ps-4 md:ps-6 py-2 justify-center">
               <motion.h1
-                initial={{ opacity: 0, x: -20 }}
+                initial={{ opacity: 0, x: isRtl ? 20 : -20 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.8, delay: 0.5 }}
-                className="font-serif text-[3.5rem] sm:text-[4.5rem] md:text-[5.5rem] lg:text-[7rem] leading-[0.9] tracking-normal text-[#E33A38] uppercase"
+                className="font-serif text-[3.5rem] sm:text-[4.5rem] md:text-[5.5rem] lg:text-[7rem] leading-[1.05] md:leading-[0.95] tracking-normal text-[#E33A38] uppercase"
                 style={{ textShadow: "0px 4px 20px rgba(0,0,0,0.1)" }}
               >
-                YOUR VISION
+                {t.hero.titleLine1}
               </motion.h1>
               <motion.h1
-                initial={{ opacity: 0, x: -20 }}
+                initial={{ opacity: 0, x: isRtl ? 20 : -20 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.8, delay: 0.7 }}
-                className="font-serif text-[2rem] sm:text-[2.5rem] md:text-[3.5rem] lg:text-[4.5rem] leading-[0.9] tracking-normal text-white uppercase"
+                className="font-serif text-[2rem] sm:text-[2.5rem] md:text-[3.5rem] lg:text-[4.5rem] leading-[1.1] md:leading-[1] tracking-normal text-white uppercase"
                 style={{ textShadow: "0px 4px 20px rgba(0,0,0,0.1)" }}
               >
-                OUR MISSION
+                {t.hero.titleLine2}
               </motion.h1>
             </div>
           </div>
@@ -164,13 +170,15 @@ export default function Hero({ data }: { data?: any }) {
           className="relative z-30 w-full max-w-[1400px] mx-auto px-6 md:px-10 pb-8 md:pb-12 mt-auto pt-20 flex flex-col md:flex-row items-start md:items-center justify-between gap-6"
         >
           <p className="text-sm md:text-base text-white/90 max-w-xl leading-relaxed">
-            Whether you are a <strong className="font-bold text-white">global leader</strong> or a rising brand, we treat your reputation with the same integrity and passion as if it were our own.
+            {t.hero.taglineBefore}
+            <strong className="font-bold text-white">{t.hero.taglineBold}</strong>
+            {t.hero.taglineAfter}
           </p>
           <a
             href="#contact"
             className="shrink-0 px-6 py-2 md:px-8 md:py-2.5 rounded-full border border-white text-white text-sm font-medium tracking-wide uppercase hover:bg-white hover:text-black transition-all duration-300 bg-transparent"
           >
-            GET IN TOUCH
+            {t.hero.cta}
           </a>
         </motion.div>
 
@@ -181,11 +189,10 @@ export default function Hero({ data }: { data?: any }) {
               <button
                 key={i}
                 onClick={() => goTo(i, i > current ? 1 : -1)}
-                className={`rounded-full transition-all duration-300 ${
-                  i === current
+                className={`rounded-full transition-all duration-300 ${i === current
                     ? "w-6 h-2 bg-[#E33A38]"
                     : "w-2 h-2 bg-white/50 hover:bg-white/80"
-                }`}
+                  }`}
                 aria-label={`Go to slide ${i + 1}`}
               />
             ))}

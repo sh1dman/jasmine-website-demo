@@ -2,6 +2,7 @@
 
 import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
+import { useLanguage } from "@/i18n/LanguageContext";
 
 const defaultFaqItems = [
   {
@@ -31,8 +32,21 @@ const defaultFaqItems = [
   },
 ];
 
-export default function FAQ({ data }: { data?: any }) {
-  const displayFaqs = data?.questions || defaultFaqItems;
+interface FaqItem {
+  question: string;
+  answer: string;
+}
+
+interface FaqData {
+  questions?: FaqItem[];
+}
+
+export default function FAQ({ data }: { data?: FaqData }) {
+  const { lang, t } = useLanguage();
+  const displayFaqs =
+    lang !== "en"
+      ? t.faq.questions
+      : data?.questions || defaultFaqItems;
   const [openIndex, setOpenIndex] = useState<number>(-1);
 
   return (
@@ -45,7 +59,7 @@ export default function FAQ({ data }: { data?: any }) {
           transition={{ duration: 0.6 }}
           className="font-sans font-normal text-2xl md:text-3xl lg:text-4xl text-text-main mb-10 tracking-tight"
         >
-          Frequently Asked Questions (FAQ)
+          {t.faq.title}
         </motion.h2>
 
         <motion.div
@@ -55,7 +69,7 @@ export default function FAQ({ data }: { data?: any }) {
           transition={{ duration: 0.6, delay: 0.1 }}
           className="rounded-2xl border border-card-border bg-card overflow-hidden"
         >
-          {displayFaqs.map((item: any, i: number) => (
+          {displayFaqs.map((item: FaqItem, i: number) => (
             <div
               key={i}
               onMouseEnter={() => setOpenIndex(i)}
@@ -64,7 +78,7 @@ export default function FAQ({ data }: { data?: any }) {
             >
               <button
                 onClick={() => setOpenIndex(i)}
-                className="w-full flex items-start gap-4 p-6 md:p-8 text-left hover:bg-background/50 transition-colors group cursor-pointer"
+                className="w-full flex items-start gap-4 p-6 md:p-8 text-start hover:bg-background/50 transition-colors group cursor-pointer"
               >
                 {/* Red dot */}
                 <span className="mt-2 shrink-0 w-3 h-3 rounded-full bg-primary" />
@@ -77,7 +91,7 @@ export default function FAQ({ data }: { data?: any }) {
                   className="shrink-0 mt-1 text-text-muted"
                 >
                   <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="m6 9 6 6 6-6"/>
+                    <path d="m6 9 6 6 6-6" />
                   </svg>
                 </motion.span>
               </button>
@@ -91,7 +105,7 @@ export default function FAQ({ data }: { data?: any }) {
                     transition={{ duration: 0.3, ease: "easeInOut" }}
                     className="overflow-hidden"
                   >
-                    <div className="px-6 md:px-8 pb-6 md:pb-8 pl-[3.25rem] md:pl-[4.25rem]">
+                    <div className="px-6 md:px-8 pb-6 md:pb-8 ps-[3.25rem] md:ps-[4.25rem]">
                       <div className="flex items-start gap-3">
                         <p className="text-text-muted text-lg md:text-xl lg:text-2xl leading-normal text-justify">
                           {item.answer}

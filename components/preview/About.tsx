@@ -2,16 +2,18 @@
 
 import { motion } from "framer-motion";
 import Image from "next/image";
+import { useLanguage } from "@/i18n/LanguageContext";
 
-const stats = [
-  { title: "AUTOMOTIVE", subtitle: "CAR SPECIALISTS" },
-  { title: "CINEMATIC", subtitle: "VISUAL PRODUCTION" },
-  { title: "STRATEGIC", subtitle: "DATA-DRIVEN RESULTS" },
-];
+interface AboutData {
+  text?: string;
+  image?: string;
+}
 
-export default function About({ data }: { data?: any }) {
-  const text = data?.text || "Jasmine is a creative automotive agency specializing in cinematic visuals, refined branding, and luxury storytelling. We help automotive brands elevate their presence through high-end production, strategic creativity, and emotionally driven content crafted for the modern digital landscape.";
+export default function About({ data }: { data?: AboutData }) {
+  const { lang, t } = useLanguage();
+  const text = lang !== "en" ? t.about.text : (data?.text || t.about.text);
   const image = data?.image || "/preview/car-rear.png";
+  const stats = t.about.stats;
 
   return (
     <section id="about" className="py-8 md:py-12 bg-background">
@@ -33,7 +35,7 @@ export default function About({ data }: { data?: any }) {
                 transition={{ delay: 0.2 }}
                 className="text-primary font-normal text-base md:text-lg tracking-widest uppercase mb-2"
               >
-                WE ARE
+                {t.about.eyebrow}
               </motion.span>
               <motion.h2
                 initial={{ opacity: 0, y: 20 }}
@@ -42,14 +44,14 @@ export default function About({ data }: { data?: any }) {
                 transition={{ delay: 0.3, duration: 0.6 }}
                 className="font-sans font-bold text-2xl md:text-3xl lg:text-4xl text-text-main mb-8 tracking-tight"
               >
-                JASMINE.KRD
+                {t.about.heading}
               </motion.h2>
               <motion.p
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: 0.4, duration: 0.6 }}
-                className="text-text-main text-lg md:text-xl lg:text-2xl leading-normal text-left mb-10 max-w-[520px]"
+                className="text-text-main text-lg md:text-xl lg:text-2xl leading-normal text-start mb-10 max-w-[520px]"
               >
                 {text}
               </motion.p>
@@ -63,10 +65,10 @@ export default function About({ data }: { data?: any }) {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: 0.5, duration: 0.6 }}
-                className="flex flex-row justify-between w-full max-w-[520px]"
+                className="grid grid-cols-3 gap-3 sm:gap-4 w-full max-w-[520px]"
               >
-                {stats.map((stat) => (
-                  <div key={stat.title} className="flex flex-col">
+                {stats.map((stat, idx) => (
+                  <div key={idx} className="flex flex-col">
                     <p className="text-xs md:text-sm font-bold text-text-main tracking-widest uppercase">{stat.title}</p>
                     <p className="text-[10px] md:text-xs text-text-main tracking-widest uppercase mt-0.5">{stat.subtitle}</p>
                   </div>
